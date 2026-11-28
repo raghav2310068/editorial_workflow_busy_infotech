@@ -1,6 +1,8 @@
 from django.contrib.auth import authenticate, login, logout
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.validators import validate_email
 from django.middleware.csrf import get_token
+from django.contrib.auth.password_validation import validate_password
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
@@ -44,10 +46,15 @@ def signup_view(request):
     password_confirm = str(request.data.get("password_confirm", password))
     if not full_name or not email or not password:
         return Response({"detail": "full_name, email, and password are required."}, status=status.HTTP_400_BAD_REQUEST)
+    if len(full_name) > 150:
+        return Response({"detail": "Full name must be 150 characters or fewer."}, status=status.HTTP_400_BAD_REQUEST)
     if password != password_confirm:
         return Response({"detail": "Passwords do not match."}, status=status.HTTP_400_BAD_REQUEST)
-    if len(password) < 8:
-        return Response({"detail": "Password must be at least 8 characters."}, status=status.HTTP_400_BAD_REQUEST)
+    try:
+        validate_email(email)
+        validate_password(password, user=User(email=email, full_name=full_name))
+    except ValidationError as exc:
+        return Response({"detail": "; ".join(exc.messages)}, status=status.HTTP_400_BAD_REQUEST)
     if User.objects.filter(email__iexact=email).exists():
         return Response({"detail": "An account with this email already exists."}, status=status.HTTP_400_BAD_REQUEST)
     user = User.objects.create_user(email=email, password=password, full_name=full_name, role=User.Role.WRITER)
