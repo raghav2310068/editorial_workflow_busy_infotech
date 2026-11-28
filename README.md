@@ -113,4 +113,6 @@ See [Architecture](docs/architecture.md), [Schema](docs/schema.md), [Plan](docs/
 
 ## Current status
 
-The existing Render deployment at <https://editorial-workflow-3zxz.onrender.com> predates the Cloudflare Pages deployment setup. Deploy the `drf-react-conversion` branch following the steps above to publish the current React frontend and API configuration. See [SUBMISSION.md](SUBMISSION.md) for the existing deployment notes.
+The existing Render deployment at <https://editorial-workflow-3zxz.onrender.com> predates the Cloudflare Pages deployment setup. Deploy the `main` branch following the steps above to publish the current React frontend and API configuration. See [SUBMISSION.md](SUBMISSION.md) for the existing deployment notes.
+
+Repository: `editorial_workflow_busy_infotech`
