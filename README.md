@@ -1,6 +1,6 @@
 ﻿# Editorial Workflow
 
-A server-rendered Django application for a small newsroom. Writers draft stories in assigned sections; editors review, approve, schedule, publish, and track changes through an article timeline.
+A Django REST Framework API with a React interface for a small newsroom. Writers draft stories in assigned sections; editors review, approve, schedule, publish, and track changes through an article timeline.
 
 ## Features
 
@@ -32,7 +32,17 @@ python manage.py seed_demo
 python manage.py runserver
 ```
 
-Open <http://127.0.0.1:8000/>. The default local database is SQLite (`db.sqlite3`). The seed command creates demo users, sections, assignments, and sample articles. It is idempotent for users, sections, and assignments; sample articles are seeded only when the database has no articles.
+Open <http://127.0.0.1:8000/> for the legacy server-rendered interface or <http://127.0.0.1:8000/app/> for the React interface. The default local database is SQLite (`db.sqlite3`). The seed command creates demo users, sections, assignments, and sample articles. It is idempotent for users, sections, and assignments; sample articles are seeded only when the database has no articles.
+
+To develop the React interface separately:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Vite runs at <http://127.0.0.1:5173/> and proxies `/api` requests to Django at port 8000.
 
 ### Demo accounts
 

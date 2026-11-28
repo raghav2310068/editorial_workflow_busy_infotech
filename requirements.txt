@@ -3,3 +3,5 @@ python-dotenv>=1.0
 gunicorn>=23.0
 whitenoise>=6.7
 psycopg[binary]>=3.2
+djangorestframework>=3.16,<4.0
+django-cors-headers>=4.7,<5.0

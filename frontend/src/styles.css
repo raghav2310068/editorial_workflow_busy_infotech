@@ -1,0 +1,26 @@
+:root { font-family: Inter, system-ui, sans-serif; color: #1d211c; background: #f4f2ec; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+.auth-shell { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.auth-card { width: min(420px, 100%); background: white; border: 1px solid #ddd9cf; border-radius: 18px; padding: 32px; box-shadow: 0 18px 50px rgba(38, 35, 27, .08); }
+.auth-card h1, .content h1 { margin: 4px 0 24px; }
+.eyebrow { margin: 0; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: #77745e; }
+.tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.tabs button, nav button { border: 0; background: transparent; cursor: pointer; color: #626052; }
+.tabs button.active { color: #1d211c; font-weight: 700; border-bottom: 2px solid #1d211c; }
+form label { display: grid; gap: 7px; margin: 12px 0; color: #55584f; font-size: 14px; }
+input { width: 100%; border: 1px solid #d5d1c5; border-radius: 8px; padding: 11px 12px; background: white; }
+.primary { width: 100%; margin-top: 12px; border: 0; border-radius: 8px; padding: 12px; background: #1d211c; color: white; cursor: pointer; }
+.error { color: #a42b29; font-size: 14px; }
+.shell nav { height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; background: #fff; border-bottom: 1px solid #ddd9cf; }
+.shell nav div { display: flex; gap: 16px; align-items: center; color: #686b62; }
+.content { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
+.content header { display: flex; justify-content: space-between; }
+.grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 18px; }
+.panel { background: white; border: 1px solid #ddd9cf; border-radius: 14px; padding: 20px; }
+.panel h2 { margin-top: 0; }
+.row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 13px 0; border-top: 1px solid #efede7; }
+.muted { color: #85877e; }
+.status { text-transform: capitalize; font-size: 12px; border-radius: 999px; background: #eceadf; padding: 5px 8px; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .shell nav { padding: 0 16px; } .shell nav div span { display: none; } }

@@ -21,7 +21,6 @@
                     {% if user.is_editor %}
                     <a href="{% url 'editorial:section_list' %}" class="rounded-md px-3.5 py-2 text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-900">Sections</a>
                     <a href="{% url 'editorial:article_list' %}" class="rounded-md px-3.5 py-2 text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-900">Articles</a>
-                    <a href="{% url 'editorial:calendar_csv' %}" class="rounded-md px-3.5 py-2 text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-900">Calendar CSV</a>
                     <a href="{% url 'editorial:overdue_alerts' %}" class="rounded-md px-3.5 py-2 text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-900">Overdue{% if overdue_alert_count %}<span class="ml-1 rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-800">{{ overdue_alert_count }}</span>{% endif %}</a>
                     <a href="{% url 'accounts:team' %}" class="rounded-md px-3.5 py-2 text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-900">Team</a>
                     {% elif user.is_writer %}
@@ -32,6 +31,9 @@
                 </nav>
             </div>
             <div class="flex items-center gap-4">
+                {% if user.is_editor %}
+                <a href="{% url 'editorial:calendar_csv' %}" class="rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-100">Calendar CSV</a>
+                {% endif %}
                 <a href="{% url 'accounts:notifications' %}" class="rounded-md px-3 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-100">Inbox{% if unread_notification_count %}<span class="ml-1 rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-800">{{ unread_notification_count }}</span>{% endif %}</a>
                 <div class="text-right">
                     <div class="text-base font-semibold text-stone-900">{{ user.full_name }}</div>
